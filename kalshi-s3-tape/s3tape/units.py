@@ -97,6 +97,17 @@ def central_date(us: int) -> date:
     return to_central(us).date()
 
 
+def central_midnight_utc_us(d: date) -> int:
+    """UTC microseconds of 00:00 America/Chicago on date d (DST changes happen at 02:00)."""
+    delta = datetime(d.year, d.month, d.day, tzinfo=timezone.utc) - _EPOCH
+    base = (delta.days * 86400 + delta.seconds) * US_PER_S
+    for off in (-6, -5):
+        cand = base - off * 3600 * US_PER_S
+        if central_offset_hours(cand) == off:
+            return cand
+    raise ValueError(f"no Central midnight on {d}")
+
+
 def fmt_central(us: int, seconds: bool = True) -> str:
     zone = "CDT" if central_offset_hours(us) == -5 else "CST"
     return to_central(us).strftime("%Y-%m-%d %H:%M:%S" if seconds else "%Y-%m-%d %H:%M") + " " + zone

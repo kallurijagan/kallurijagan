@@ -51,16 +51,18 @@ def load_pull(folder: Path, rules: dict) -> tuple[list[Window], dict]:
     coin_of = {s["ticker"]: s["coin"] for s in rules["series"]}
     with gzip.open(folder / "markets.jsonl.gz", "rt", encoding="utf-8") as f:
         markets = [json.loads(line)["raw"] for line in f if line.strip()]
-    by_ticker: dict[str, list[dict]] = defaultdict(list)
+    problems: list[str] = []
+    by_ticker: dict[str, list[tuple[Trade, str, int]]] = defaultdict(list)
     with gzip.open(folder / "trades.jsonl.gz", "rt", encoding="utf-8") as f:
-        for line in f:
+        for line in f:                      # parse as we read: raw dicts are not kept in memory
             if line.strip():
                 d = json.loads(line)
-                by_ticker[d["ticker"]].append(d)
+                tr, probs = parse_trade(d["raw"])
+                problems.extend(probs)
+                by_ticker[d["ticker"]].append((tr, d["source"], d["api_index"]))
 
     windows: list[Window] = []
     listed: list[dict] = []
-    problems: list[str] = []
     complete = {c["ticker"]: c for c in manifest.get("completeness", [])}
     for m in markets:
         tk = m["ticker"]
@@ -84,12 +86,7 @@ def load_pull(folder: Path, rules: dict) -> tuple[list[Window], dict]:
         settle_us, assumed = close_us, True
         if m.get("settlement_ts"):
             settle_us, assumed = iso_to_us(m["settlement_ts"]), False
-        lines = by_ticker.get(tk, [])
-        parsed = []
-        for d in lines:
-            tr, probs = parse_trade(d["raw"])
-            problems.extend(probs)
-            parsed.append((tr, d["source"], d["api_index"]))
+        parsed = list(by_ticker.get(tk, []))
         # API pages list newest first; for equal timestamps keep the exchange's sequence.
         newest_first = len(parsed) > 1 and parsed[0][0].t_us >= parsed[-1][0].t_us
         parsed.sort(key=lambda x: (x[0].t_us, x[1] != "historical", -x[2] if newest_first else x[2]))

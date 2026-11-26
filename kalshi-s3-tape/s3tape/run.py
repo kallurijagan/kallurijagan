@@ -192,6 +192,40 @@ def write_outputs(out: Path, info: dict, runs: dict, windows, params: Params, me
 
 
 
+def daily_table(aggs: dict, windows, rate) -> list[str]:
+    """Per-Central-day P&L (by window open) for both variants and both fill bounds, $0 fees."""
+    combos = [("S3", True, "through"), ("S3", True, "first_in_line"),
+              ("S3 without re-buys", False, "through"), ("S3 without re-buys", False, "first_in_line")]
+    per = [aggs[RunConfig(label, rebuy, fm, rate)]["by_day"] for label, rebuy, fm in combos]
+    count: dict = defaultdict(int)
+    for win in windows:
+        count[str(central_date(win.open_us))] += 1
+    days = sorted(set(count) | {d for p in per for d in p})
+    L = ["## Daily P&L (Central days, by window open; shared $1,000 account, $0 maker fees)\n",
+         "A full day has 96 S3 windows (48 BTC + 48 ETH). Fewer means windows were excluded or the day is "
+         "partial.\n",
+         "| Central day | S3 windows | S3 through | S3 first-in-line | no re-buys through | "
+         "no re-buys first-in-line | S3 through, running | S3 first-in-line, running |",
+         "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    run_t = run_f = 0
+    pos = [0, 0, 0, 0]
+    for d in days:
+        vals = [p.get(d, 0) for p in per]
+        run_t += vals[0]
+        run_f += vals[1]
+        for i, v in enumerate(vals):
+            pos[i] += v > 0
+        L.append(f"| {d} | {count.get(d, 0)} | " + " | ".join(fmt_signed_money(v) for v in vals) +
+                 f" | {fmt_signed_money(run_t)} | {fmt_signed_money(run_f)} |")
+    totals = [sum(p.values()) for p in per]
+    L.append(f"| **Total** | {sum(count.values())} | " + " | ".join(f"**{fmt_signed_money(v)}**" for v in totals) +
+             " | | |")
+    L.append("\nDays with a profit, out of " + str(len(days)) + ": " +
+             ", ".join(f"{label}{' ' if label else ''}{fm.replace('_', '-')} {n}"
+                       for (label, _, fm), n in zip(combos, pos)) + "\n")
+    return L
+
+
 def render_summary(info, runs, aggs, comebacks, dips, windows, params, meta, rates) -> str:
     rb, rf = rates["base"], rates["fee"]
 
@@ -216,9 +250,10 @@ def render_summary(info, runs, aggs, comebacks, dips, windows, params, meta, rat
              f"({', '.join(f'{c} {n}' for c, n in sorted(by_coin_listed.items()))}); S3 trades the :00 and :15 "
              f"windows: {len(s3_slots)}; simulated: {len(used)}; excluded: {len(excluded)} "
              f"(no official result yet).")
-    comp = man.get("completeness", [])
+    comp = [c for c in man.get("completeness", []) if c.get("downloaded", True)]
     ok = sum(1 for c in comp if c["complete"])
-    L.append(f"- Completeness: {ok} of {len(comp)} markets' trades add up exactly to Kalshi's reported volume.")
+    L.append(f"- Completeness: {ok} of {len(comp)} downloaded markets' trades add up exactly to Kalshi's "
+             f"reported volume.")
     L.append(f"- Frozen rules: rules_s3.json sha256 `{meta['rules_sha256']}`.")
     L.append("- Engine: independent trade-tape model written in the cloud session. It is NOT "
              "backtests/sell85/engine.py and has NOT been checked against the s1_price_grid numbers.\n")
@@ -238,7 +273,8 @@ def render_summary(info, runs, aggs, comebacks, dips, windows, params, meta, rat
              f"{fmt_signed_money(A('S3 without re-buys', 'through', rf)['pnl'])} | "
              f"{fmt_signed_money(A('S3 without re-buys', 'first_in_line', rf)['pnl'])} |\n")
 
-    L.append("## S3 by coin and by Central day ($0 fees)\n")
+    L.extend(daily_table(aggs, windows, rb))
+    L.append("## S3 by coin ($0 fees)\n")
     L.append("| | through-only | first-in-line |")
     L.append("|---|---:|---:|")
     for coin in params.coin_order:
@@ -246,10 +282,6 @@ def render_summary(info, runs, aggs, comebacks, dips, windows, params, meta, rat
                  f"{fmt_signed_money(A('S3', 'first_in_line')['by_coin'].get(coin, 0))} |")
     L.append(f"| Shared | {fmt_signed_money(A('S3', 'through')['pnl'])} | "
              f"{fmt_signed_money(A('S3', 'first_in_line')['pnl'])} |")
-    days = sorted(set(A("S3", "through")["by_day"]) | set(A("S3", "first_in_line")["by_day"]))
-    for d in days:
-        L.append(f"| {d} (Central, by window open) | {fmt_signed_money(A('S3', 'through')['by_day'].get(d, 0))} | "
-                 f"{fmt_signed_money(A('S3', 'first_in_line')['by_day'].get(d, 0))} |")
     L.append("")
 
     L.append("## What happened (S3 vs S3 without re-buys, $0 fees)\n")
@@ -309,8 +341,9 @@ def render_summary(info, runs, aggs, comebacks, dips, windows, params, meta, rat
     L.append("- Settlement cash is credited at Kalshi's settlement_ts (the close time where it is missing).")
     L.append("- YES and NO are kept as separate positions. A real Kalshi account nets them; P&L is identical "
              "(asserted for every window), only cash timing differs (both cash paths shown above).")
-    L.append("- 24 hours is a tiny sample for a strategy that loses $3.20 most windows and wins about $169 "
-             "rarely; one comeback more or less changes the sign. It says nothing reliable about the next 30 days.")
+    days = (man["until_us"] - man["since_us"]) / 86_400_000_000
+    L.append(f"- {days:g} days is a small sample for a strategy that loses $3.20 most windows and wins about $169 "
+             "rarely: a few comebacks more or less change the sign. Past days say little about future ones.")
     if info["problems"]:
         L.append(f"- Data problems found: {len(info['problems'])} (first: {info['problems'][0]})")
     return "\n".join(L) + "\n"

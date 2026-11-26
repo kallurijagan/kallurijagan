@@ -60,17 +60,19 @@ On the PC (place this folder at `edge_kalshi\backtests\s3tape\`):
 
 ```
 cd C:\Users\Neelesh\Downloads\edge_kalshi
-backtests\s3tape\run_24h.cmd
+backtests\s3tape\run_days.cmd 26
 ```
 
-That downloads the last 24 h into `kalshi_live\public_tape\pull_<UTC stamp>\` (a new folder
+`run_days.cmd 26` covers the last 26 complete Central days (midnight to midnight) and the report
+starts with a P&L line for each day. Expect roughly 5-10 minutes to download and 3-4 minutes to
+simulate. `run_24h.cmd` covers the last 24 hours up to now. Either one downloads into `kalshi_live\public_tape\pull_<UTC stamp>\` (a new folder
 each time; nothing is overwritten) and writes the report to
 `backtests\results\s3_tape_recent\pull_<stamp>\` (`summary.md`, `windows.csv`, `fills.csv`,
 `decisions.csv`, `comebacks.csv`, `summary.json`). Step by step:
 
 ```
 cd C:\Users\Neelesh\Downloads\edge_kalshi\backtests\s3tape
-..\..\.venv-bt\Scripts\python.exe -m s3tape.fetch --hours 24 --out ..\..\kalshi_live\public_tape
+..\..\.venv-bt\Scripts\python.exe -m s3tape.fetch --days 26 --out ..\..\kalshi_live\public_tape
 ..\..\.venv-bt\Scripts\python.exe -m s3tape.run --latest ..\..\kalshi_live\public_tape --out ..\results\s3_tape_recent
 ..\..\.venv-bt\Scripts\python.exe -m pytest -q tests
 ```
@@ -78,15 +80,16 @@ cd C:\Users\Neelesh\Downloads\edge_kalshi\backtests\s3tape
 Anywhere else with Python 3.11+ (standard library only; pytest for the tests):
 
 ```
-python -m s3tape.fetch --hours 24 --out data
+python -m s3tape.fetch --days 26 --out data      # or --hours 24
 python -m s3tape.run --latest data --out results
 python -m pytest -q tests
 ```
 
 ## Data checks
 
-- Completeness: for every market, the trade sizes must add up exactly to Kalshi's reported
-  `volume_fp`; mismatches are listed, never patched.
+- Completeness: for every downloaded market, the trade sizes must add up exactly to Kalshi's
+  reported `volume_fp`; mismatches are listed, never patched. Windows S3 never trades (:30 and
+  :45) are listed but their trades are not downloaded.
 - Windows without an official result yet are excluded and listed, never guessed.
 - Prices must satisfy YES + NO = $1 on every trade; problems are reported.
 
@@ -102,6 +105,6 @@ SDK) for the `/historical/cutoff` split.
 
 ## Limits
 
-24 hours is a tiny sample for a strategy that loses $3.20 most windows and wins about $169
+A few weeks is a small sample for a strategy that loses $3.20 most windows and wins about $169
 rarely: one comeback more or less changes the sign. The real queue position, and our own
 effect on other traders, cannot be known from public data.
