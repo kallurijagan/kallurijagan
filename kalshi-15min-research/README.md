@@ -35,10 +35,18 @@ Raw outputs of every test are in [`results/`](results/).
 
 Also used: Coinbase BTC-USD 1-minute prices for the whole year (520k minutes), Kalshi hourly BTC markets (`KXBTCD`) for 1,602 hours, and ETH / SOL / silver 15-minute markets (Oct 7 → Dec 6) as an extra check.
 
-Not verified: Kalshi's fee schedule, docs and incentives pages could not be opened from the research
-environment, so **maker fees and liquidity-reward programs for these series are unconfirmed**.
-The API reports `quadratic` (the plain taker formula; series with maker fees show `quadratic_with_maker_fees`),
-and there has never been a fee change on either series. Check your first real fills against the formula.
+**Fees and rewards** (checked through web search of Kalshi's own pages; the pages could not be opened
+directly from the research environment): Kalshi's fee schedule lists most markets as **taker fees only**, with the
+maker multiplier at 0 unless a market sets one. The API reports `quadratic` for both series (series with maker fees
+show `quadratic_with_maker_fees`), and neither series has ever had a fee change, so resting (maker) orders here very
+likely pay nothing. The favourite rule takes the ask, so it pays the normal taker fee either way. Check your first
+real fills against the formula.
+
+Kalshi also runs two liquidity programs. The **Liquidity Incentive Program** is open to most regular US members and
+pays $1–$1,000 per market per day, split by each member's share of qualifying resting orders (which markets qualify
+changes; check the help page). The **Designated Liquidity Provider program** lists "Crypto 15min" markets, but needs
+a Market Maker Agreement with Kalshi and is listed as ending 31 Dec 2026. Both pay for resting two-sided quotes,
+which lose money to adverse selection on their own (§4), so neither is a risk-free plan for a small bot.
 
 ---
 
@@ -142,8 +150,8 @@ What a loss looks like: at W = $4 a single losing gold trade costs ~$120; the wo
 - **The edge is thin.** At the gold rule's average price (96.4¢) the break-even win rate is ~96.6% (price + fee); the rule won ~97.5%. One extra loss per
   100 trades erases it. It could shrink as more bots buy favourites, or if Kalshi changes fees.
 - **Short history for gold** (4 months) and the extra markets (2 months).
-- **Fees/incentives not confirmed from official pages** (see §2). A maker fee would not matter (the rule takes);
-  a higher taker fee would.
+- **Fees could change.** The taker fee is the main cost; a higher taker fee would erase the edge. Fee details were
+  confirmed only through search summaries of Kalshi's pages (see §2).
 - **Correlated losses**: BTC/ETH/SOL crash together; gold/silver move together.
 - **Operational**: server clock (use NTP), API errors, partial fills, Kalshi outages. Kalshi needs the full stake
   as collateral (peak ≈ $250 at W = $4 with gold + BTC).
@@ -184,3 +192,12 @@ sh ../scripts/run_all_analyses.sh                              # writes ../resul
 ```
 
 Needs Python 3 with `pandas`, `numpy`, `requests`. Only public, unauthenticated GET endpoints are used.
+
+---
+
+## Sources
+
+- Kalshi public API (`api.elections.kalshi.com/trade-api/v2`): markets, 1-minute candles, series fee type, settlement rules.
+- Coinbase Exchange public API: BTC-USD 1-minute candles.
+- [Kalshi fee schedule](https://kalshi.com/fee-schedule) · [fee schedule PDF](https://kalshi.com/docs/kalshi-fee-schedule.pdf) · [Kalshi help: Fees](https://help.kalshi.com/en/articles/13823805-fees)
+- [Kalshi help: Liquidity Incentive Program](https://help.kalshi.com/en/articles/13823851-liquidity-incentive-program) · [Kalshi help: Liquidity Provider Program](https://help.kalshi.com/en/articles/15410219-liquidity-provider-program)
