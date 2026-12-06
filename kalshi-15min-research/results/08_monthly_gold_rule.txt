@@ -1,0 +1,9 @@
+== KXGOLD15M rule: minutes 5-12, favourite ask 0.95-0.99, size so a win nets ~$1
+         trades     win  price   ev_c      pnl  losses  windows  per_window$
+month                                                                       
+2026-08     973  97.636  0.964  1.011  273.772      23     2018        0.136
+2026-09     923  96.966  0.964  0.279  126.654      28     2179        0.058
+2026-10     884  97.624  0.965  0.843  192.237      21     1955        0.098
+2026-11     928  97.845  0.967  0.950  329.792      20     1863        0.177
+2026-12     189  97.354  0.967  0.437   -0.765       5      353       -0.002
+TOTAL trades 3897 win% 97.51 EV c/contract 0.757 total $ 921.7 per window $ 0.11

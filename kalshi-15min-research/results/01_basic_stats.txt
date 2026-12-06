@@ -1,0 +1,28 @@
+===== KXBTC15M markets 6487 candle rows 103801
+k distribution: {1: 6487, 2: 6487, 3: 6487, 4: 6487, 5: 6487, 6: 6487, 7: 6487, 8: 6487, 9: 6487, 10: 6487, 11: 6487, 12: 6487, 13: 6487, 14: 6487, 15: 6487, 16: 6487, 17: 1, 20: 1, 136: 7}
+P(yes) = 0.4816  n = 6487
+ k= 1 have=1.00 spread median=1.0c mean=1.00c  mid median=0.49
+ k= 2 have=1.00 spread median=1.0c mean=1.00c  mid median=0.49
+ k= 5 have=1.00 spread median=1.0c mean=0.93c  mid median=0.49
+ k= 8 have=1.00 spread median=1.0c mean=0.77c  mid median=0.48
+ k=10 have=1.00 spread median=1.0c mean=0.63c  mid median=0.47
+ k=12 have=0.99 spread median=0.1c mean=0.48c  mid median=0.45
+ k=13 have=0.92 spread median=0.1c mean=0.39c  mid median=0.43
+ k=14 have=0.60 spread median=0.1c mean=0.37c  mid median=0.36
+ k=15 have=0.00 spread median=0.1c mean=0.14c  mid median=0.99
+ strike(next) == expv(prev): 0.998
+ volume per window median 3452327.85 mean 3584971.0
+===== KXGOLD15M markets 4515 candle rows 69834
+k distribution: {1: 4364, 2: 4364, 3: 4364, 4: 4364, 5: 4364, 6: 4364, 7: 4364, 8: 4364, 9: 4364, 10: 4364, 11: 4364, 12: 4364, 13: 4364, 14: 4364, 15: 4364, 16: 4364, 20: 1, 136: 9}
+P(yes) = 0.4844  n = 4515
+ k= 1 have=0.97 spread median=1.0c mean=1.03c  mid median=0.48
+ k= 2 have=0.97 spread median=1.0c mean=1.02c  mid median=0.48
+ k= 5 have=0.97 spread median=1.0c mean=0.95c  mid median=0.48
+ k= 8 have=0.97 spread median=1.0c mean=0.82c  mid median=0.46
+ k=10 have=0.97 spread median=1.0c mean=0.71c  mid median=0.44
+ k=12 have=0.97 spread median=0.4c mean=0.57c  mid median=0.41
+ k=13 have=0.96 spread median=0.2c mean=0.50c  mid median=0.41
+ k=14 have=0.85 spread median=0.1c mean=0.46c  mid median=0.38
+ k=15 have=0.00 spread median=0.1c mean=26.13c  mid median=0.40
+ strike(next) == expv(prev): 0.953
+ volume per window median 435154.7 mean 438709.0

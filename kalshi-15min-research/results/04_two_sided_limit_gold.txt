@@ -1,0 +1,12 @@
+== KXGOLD15M ('live', 'hist'): windows with data 8400 | strategy: limit BUY both YES and NO at L, minutes 1..14, hold to settlement
+    L  model P(yes fill) P(no fill)  P(both) EV/contract-fill c  EV per window (1 contract/side) c SD/window
+ 0.10  taker       0.463      0.451    0.022              -2.18                             -1.990      25.8
+ 0.10  maker       0.472      0.457    0.028              -0.86                             -0.801      26.8
+ 0.20  taker       0.568      0.551    0.137              -3.12                             -3.494      34.6
+ 0.20  maker       0.575      0.556    0.147              -1.34                             -1.517      35.3
+ 0.30  taker       0.668      0.655    0.328              -3.66                             -4.834      35.1
+ 0.30  maker       0.676      0.664    0.345              -1.49                             -1.996      35.8
+ 0.37  taker       0.759      0.747    0.510              -3.25                             -4.887      31.9
+ 0.37  maker       0.768      0.760    0.531              -0.81                             -1.241      32.4
+ 0.45  taker       0.877      0.898    0.778              -2.43                             -4.320      22.3
+ 0.45  maker       0.896      0.892    0.791              -0.37                             -0.665      22.4

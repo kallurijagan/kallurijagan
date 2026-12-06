@@ -1,0 +1,5 @@
+# downloaded market data (re-create with scripts/collect_*.py)
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc

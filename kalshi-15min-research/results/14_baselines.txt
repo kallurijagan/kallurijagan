@@ -1,0 +1,32 @@
+===== KXBTC15M: 33605 windows over 360 days (2025-12-11 to 2026-12-06); UP won 49.6%
+   buy-every-window [always UP         ] avg price 0.509 win 49.6% EV -2.91c/contract | sized $1/win: -0.090 $/window, -8.4 $/day, worst day -82
+   buy-every-window [always DOWN       ] avg price 0.511 win 50.4% EV -2.36c/contract | sized $1/win: -0.079 $/window, -7.4 $/day, worst day -66
+   buy-every-window [favourite at min 1] avg price 0.608 win 59.8% EV -2.61c/contract | sized $1/win: -0.103 $/window, -9.6 $/day, worst day -100
+   existing 37c two-sided bot (20/side, taker model, :45 skipped): -1.017 $/window, -71.3 $/day, total -25651 $ over the period
+   price vs outcome, pooled over minutes 5-12 (buying at the ask):
+                   n  price    win  ev_gross_c  fee_c  ev_net_c
+b                                                              
+(0.0, 0.05]    47774  0.024  0.016      -0.841  0.164    -1.004
+(0.05, 0.25]  112882  0.144  0.129      -1.567  0.864    -2.431
+(0.25, 0.45]   85953  0.353  0.343      -1.059  1.599    -2.658
+(0.45, 0.55]   40561  0.505  0.495      -0.949  1.750    -2.699
+(0.55, 0.75]   85608  0.657  0.650      -0.729  1.577    -2.306
+(0.75, 0.95]  111161  0.863  0.864       0.119  0.828    -0.708
+(0.95, 0.99]   39609  0.974  0.978       0.383  0.178     0.205
+(0.99, 1.0]     8065  0.995  0.998       0.287  0.037     0.249
+===== KXGOLD15M: 8400 windows over 127 days (2026-07-31 to 2026-12-04); UP won 49.2%
+   buy-every-window [always UP         ] avg price 0.506 win 49.2% EV -3.10c/contract | sized $1/win: -0.099 $/window, -6.5 $/day, worst day -61
+   buy-every-window [always DOWN       ] avg price 0.509 win 50.8% EV -1.69c/contract | sized $1/win: -0.064 $/window, -4.2 $/day, worst day -84
+   buy-every-window [favourite at min 1] avg price 0.605 win 58.7% EV -3.35c/contract | sized $1/win: -0.117 $/window, -7.7 $/day, worst day -63
+   existing 37c two-sided bot (20/side, taker model, :45 skipped): -0.961 $/window, -47.6 $/day, total -6044 $ over the period
+   price vs outcome, pooled over minutes 5-12 (buying at the ask):
+                  n  price    win  ev_gross_c  fee_c  ev_net_c
+b                                                             
+(0.0, 0.05]   10703  0.025  0.014      -1.081  0.170    -1.251
+(0.05, 0.25]  28022  0.146  0.129      -1.660  0.872    -2.532
+(0.25, 0.45]  22682  0.353  0.347      -0.663  1.599    -2.262
+(0.45, 0.55]  10714  0.505  0.498      -0.713  1.750    -2.463
+(0.55, 0.75]  22692  0.657  0.650      -0.741  1.577    -2.318
+(0.75, 0.95]  27705  0.861  0.867       0.551  0.835    -0.285
+(0.95, 0.99]   9270  0.973  0.980       0.637  0.182     0.455
+(0.99, 1.0]    1983  0.995  0.997       0.223  0.037     0.186

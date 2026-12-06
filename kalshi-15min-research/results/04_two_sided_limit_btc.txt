@@ -1,0 +1,12 @@
+== KXBTC15M ('live', 'hist'): windows with data 33605 | strategy: limit BUY both YES and NO at L, minutes 1..14, hold to settlement
+    L  model P(yes fill) P(no fill)  P(both) EV/contract-fill c  EV per window (1 contract/side) c SD/window
+ 0.10  taker       0.501      0.497    0.050              -1.70                             -1.692      26.8
+ 0.10  maker       0.512      0.509    0.065               0.08                              0.077      28.4
+ 0.20  taker       0.587      0.584    0.179              -2.99                             -3.497      33.8
+ 0.20  maker       0.600      0.596    0.202              -0.56                             -0.669      35.0
+ 0.30  taker       0.684      0.682    0.367              -3.31                             -4.527      34.3
+ 0.30  maker       0.700      0.698    0.399              -0.43                             -0.602      35.2
+ 0.37  taker       0.764      0.763    0.527              -3.53                             -5.384      31.1
+ 0.37  maker       0.781      0.783    0.564              -0.47                             -0.740      31.6
+ 0.45  taker       0.871      0.873    0.744              -3.87                             -6.750      23.4
+ 0.45  maker       0.887      0.891    0.778              -1.10                             -1.960      22.9

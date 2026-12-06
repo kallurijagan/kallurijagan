@@ -1,0 +1,29 @@
+===== Portfolio A: gold + BTC (Aug 1 - Dec 5)
+   KXGOLD15M    windows  8368 trades  3897 (46.6% of windows)  avg P&L/trade at W=1: $0.237  avg stake $35
+   KXBTC15M     windows 12045 trades  1223 (10.2% of windows)  avg P&L/trade at W=1: $0.370  avg stake $26
+  [backtest edge] W=1: $10.82/day (sd $28.51, worst $-85.5); per 15-min slot $0.113
+     W=$1: $  10.8/day, per traded window $0.27 | bank $500: 30d median   +341, 5th pct    +71, P(-50% DD)  0.1% | bank $1000: 30d median   +343, 5th pct    +73, P(-50% DD)  0.0% | bank $2000: 30d median   +347, 5th pct    +71, P(-50% DD)  0.0% |
+     W=$2: $  21.6/day, per traded window $0.54 | bank $500: 30d median   +683, 5th pct   +139, P(-50% DD)  2.5% | bank $1000: 30d median   +689, 5th pct   +153, P(-50% DD)  0.0% | bank $2000: 30d median   +688, 5th pct   +142, P(-50% DD)  0.0% |
+     W=$3: $  32.5/day, per traded window $0.81 | bank $500: 30d median  +1012, 5th pct   +194, P(-50% DD) 10.0% | bank $1000: 30d median  +1021, 5th pct   +235, P(-50% DD)  1.0% | bank $2000: 30d median  +1035, 5th pct   +222, P(-50% DD)  0.0% |
+     W=$4: $  43.3/day, per traded window $1.07 | bank $500: 30d median  +1385, 5th pct   +322, P(-50% DD) 15.6% | bank $1000: 30d median  +1366, 5th pct   +314, P(-50% DD)  2.1% | bank $2000: 30d median  +1412, 5th pct   +320, P(-50% DD)  0.0% |
+  [edge HALVED, minus 0.45c/contract] W=1: $4.72/day (sd $28.13, worst $-93.7); per 15-min slot $0.049
+     W=$1: $   4.7/day, per traded window $0.12 | bank $500: 30d median   +161, 5th pct   -114, P(-50% DD)  1.5% | bank $1000: 30d median   +154, 5th pct    -97, P(-50% DD)  0.0% | bank $2000: 30d median   +156, 5th pct   -105, P(-50% DD)  0.0% |
+     W=$2: $   9.4/day, per traded window $0.23 | bank $500: 30d median   +302, 5th pct   -216, P(-50% DD) 13.2% | bank $1000: 30d median   +315, 5th pct   -211, P(-50% DD)  1.4% | bank $2000: 30d median   +316, 5th pct   -200, P(-50% DD)  0.0% |
+     W=$3: $  14.2/day, per traded window $0.35 | bank $500: 30d median   +475, 5th pct   -335, P(-50% DD) 26.4% | bank $1000: 30d median   +458, 5th pct   -352, P(-50% DD)  7.0% | bank $2000: 30d median   +463, 5th pct   -309, P(-50% DD)  0.1% |
+     W=$4: $  18.9/day, per traded window $0.47 | bank $500: 30d median   +629, 5th pct   -383, P(-50% DD) 34.1% | bank $1000: 30d median   +631, 5th pct   -447, P(-50% DD) 13.5% | bank $2000: 30d median   +639, 5th pct   -426, P(-50% DD)  1.3% |
+===== Portfolio B: gold + BTC + ETH + SOL + silver (Oct 7 - Dec 5)
+   KXGOLD15M    windows  3815 trades  1842 (48.3% of windows)  avg P&L/trade at W=1: $0.249  avg stake $36
+   KXBTC15M     windows  5688 trades   656 (11.5% of windows)  avg P&L/trade at W=1: $0.432  avg stake $26
+   KXETH15M     windows  5688 trades  1779 (31.3% of windows)  avg P&L/trade at W=1: $0.224  avg stake $59
+   KXSOL15M     windows  5688 trades  1871 (32.9% of windows)  avg P&L/trade at W=1: $0.304  avg stake $59
+   KXSILVER15M  windows  3815 trades  1042 (27.3% of windows)  avg P&L/trade at W=1: $0.272  avg stake $58
+  [backtest edge] W=1: $33.20/day (sd $63.98, worst $-132.5); per 15-min slot $0.346
+     W=$1: $  33.2/day, per traded window $0.28 | bank $500: 30d median   +943, 5th pct   +419, P(-50% DD)  0.6% | bank $1000: 30d median   +945, 5th pct   +403, P(-50% DD)  0.0% | bank $2000: 30d median   +938, 5th pct   +404, P(-50% DD)  0.0% |
+     W=$2: $  66.4/day, per traded window $0.55 | bank $500: 30d median  +1863, 5th pct   +787, P(-50% DD)  9.5% | bank $1000: 30d median  +1859, 5th pct   +759, P(-50% DD)  0.9% | bank $2000: 30d median  +1857, 5th pct   +780, P(-50% DD)  0.0% |
+     W=$3: $  99.6/day, per traded window $0.83 | bank $500: 30d median  +2796, 5th pct  +1160, P(-50% DD) 15.6% | bank $1000: 30d median  +2845, 5th pct  +1195, P(-50% DD)  3.3% | bank $2000: 30d median  +2839, 5th pct  +1266, P(-50% DD)  0.2% |
+     W=$4: $ 132.8/day, per traded window $1.11 | bank $500: 30d median  +3788, 5th pct  +1589, P(-50% DD) 22.3% | bank $1000: 30d median  +3755, 5th pct  +1534, P(-50% DD)  8.5% | bank $2000: 30d median  +3737, 5th pct  +1583, P(-50% DD)  0.7% |
+  [edge HALVED, minus 0.33c/contract] W=1: $12.72/day (sd $64.45, worst $-153.9); per 15-min slot $0.133
+     W=$1: $  12.7/day, per traded window $0.11 | bank $500: 30d median   +335, 5th pct   -194, P(-50% DD) 11.8% | bank $1000: 30d median   +325, 5th pct   -188, P(-50% DD)  1.4% | bank $2000: 30d median   +331, 5th pct   -190, P(-50% DD)  0.0% |
+     W=$2: $  25.4/day, per traded window $0.21 | bank $500: 30d median   +654, 5th pct   -422, P(-50% DD) 33.7% | bank $1000: 30d median   +648, 5th pct   -430, P(-50% DD) 13.9% | bank $2000: 30d median   +657, 5th pct   -455, P(-50% DD)  1.8% |
+     W=$3: $  38.2/day, per traded window $0.32 | bank $500: 30d median  +1010, 5th pct   -616, P(-50% DD) 52.4% | bank $1000: 30d median   +983, 5th pct   -616, P(-50% DD) 26.5% | bank $2000: 30d median   +987, 5th pct   -620, P(-50% DD)  6.8% |
+     W=$4: $  50.9/day, per traded window $0.42 | bank $500: 30d median  +1298, 5th pct   -822, P(-50% DD) 57.9% | bank $1000: 30d median  +1329, 5th pct   -804, P(-50% DD) 33.3% | bank $2000: 30d median  +1297, 5th pct   -797, P(-50% DD) 13.6% |
